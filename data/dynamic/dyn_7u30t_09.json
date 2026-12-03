@@ -1,0 +1,1370 @@
+{
+  "schema": "dynamic_benchmark40_case_v1",
+  "case_id": "dyn_7u30t_09",
+  "scale": "7u30t",
+  "ordinal": 9,
+  "seed": 324622,
+  "profile": "training_range",
+  "initial_instance": {
+    "uavs": [
+      {
+        "uid": 1,
+        "base": [
+          0.2783430106396987,
+          0.20331156240682047
+        ],
+        "speed": 1.0,
+        "capacity": [
+          1.0,
+          5.0,
+          1.0
+        ],
+        "max_range": 7.2,
+        "turn_radius": 0.016,
+        "rho_min_q": [
+          0.005,
+          0.0086,
+          0.0049
+        ],
+        "rho_max_q": [
+          0.0497,
+          0.0343,
+          0.0488
+        ],
+        "sigma_q": [
+          0.596,
+          0.3864,
+          0.4876
+        ],
+        "start_pos": null,
+        "start_heading": null,
+        "start_time": 0.0,
+        "home": null,
+        "home_heading": null
+      },
+      {
+        "uid": 2,
+        "base": [
+          0.2783430106396987,
+          0.20331156240682047
+        ],
+        "speed": 1.0,
+        "capacity": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "max_range": 7.4,
+        "turn_radius": 0.02,
+        "rho_min_q": [
+          0.0051,
+          0.0,
+          0.0052
+        ],
+        "rho_max_q": [
+          0.0411,
+          0.0,
+          0.0413
+        ],
+        "sigma_q": [
+          0.4109,
+          0.0,
+          0.5156
+        ],
+        "start_pos": null,
+        "start_heading": null,
+        "start_time": 0.0,
+        "home": null,
+        "home_heading": null
+      },
+      {
+        "uid": 3,
+        "base": [
+          0.2783430106396987,
+          0.20331156240682047
+        ],
+        "speed": 1.0,
+        "capacity": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "max_range": 6.8,
+        "turn_radius": 0.012,
+        "rho_min_q": [
+          0.0,
+          0.0095,
+          0.0
+        ],
+        "rho_max_q": [
+          0.0,
+          0.0476,
+          0.0
+        ],
+        "sigma_q": [
+          0.0,
+          0.3329,
+          0.0
+        ],
+        "start_pos": null,
+        "start_heading": null,
+        "start_time": 0.0,
+        "home": null,
+        "home_heading": null
+      },
+      {
+        "uid": 4,
+        "base": [
+          0.2783430106396987,
+          0.20331156240682047
+        ],
+        "speed": 1.0,
+        "capacity": [
+          1.0,
+          5.0,
+          1.0
+        ],
+        "max_range": 7.2,
+        "turn_radius": 0.016,
+        "rho_min_q": [
+          0.0051,
+          0.0096,
+          0.0057
+        ],
+        "rho_max_q": [
+          0.0509,
+          0.0384,
+          0.0567
+        ],
+        "sigma_q": [
+          0.611,
+          0.4324,
+          0.5674
+        ],
+        "start_pos": null,
+        "start_heading": null,
+        "start_time": 0.0,
+        "home": null,
+        "home_heading": null
+      },
+      {
+        "uid": 5,
+        "base": [
+          0.2783430106396987,
+          0.20331156240682047
+        ],
+        "speed": 1.0,
+        "capacity": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "max_range": 7.4,
+        "turn_radius": 0.02,
+        "rho_min_q": [
+          0.0053,
+          0.0,
+          0.0048
+        ],
+        "rho_max_q": [
+          0.0427,
+          0.0,
+          0.0388
+        ],
+        "sigma_q": [
+          0.4272,
+          0.0,
+          0.4844
+        ],
+        "start_pos": null,
+        "start_heading": null,
+        "start_time": 0.0,
+        "home": null,
+        "home_heading": null
+      },
+      {
+        "uid": 6,
+        "base": [
+          0.2783430106396987,
+          0.20331156240682047
+        ],
+        "speed": 1.0,
+        "capacity": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "max_range": 6.8,
+        "turn_radius": 0.012,
+        "rho_min_q": [
+          0.0,
+          0.0111,
+          0.0
+        ],
+        "rho_max_q": [
+          0.0,
+          0.0553,
+          0.0
+        ],
+        "sigma_q": [
+          0.0,
+          0.3873,
+          0.0
+        ],
+        "start_pos": null,
+        "start_heading": null,
+        "start_time": 0.0,
+        "home": null,
+        "home_heading": null
+      },
+      {
+        "uid": 7,
+        "base": [
+          0.2783430106396987,
+          0.20331156240682047
+        ],
+        "speed": 1.0,
+        "capacity": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "max_range": 6.8,
+        "turn_radius": 0.012,
+        "rho_min_q": [
+          0.0,
+          0.0094,
+          0.0
+        ],
+        "rho_max_q": [
+          0.0,
+          0.0472,
+          0.0
+        ],
+        "sigma_q": [
+          0.0,
+          0.3302,
+          0.0
+        ],
+        "start_pos": null,
+        "start_heading": null,
+        "start_time": 0.0,
+        "home": null,
+        "home_heading": null
+      }
+    ],
+    "subtasks": [
+      {
+        "sid": 1,
+        "task_id": 1,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.0653941248301877,
+          0.48899720284408865
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 2,
+        "task_id": 1,
+        "order": 2,
+        "stype": 2,
+        "pos": [
+          0.0653941248301877,
+          0.48899720284408865
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 3,
+        "task_id": 1,
+        "order": 3,
+        "stype": 3,
+        "pos": [
+          0.0653941248301877,
+          0.48899720284408865
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 4,
+        "task_id": 2,
+        "order": 1,
+        "stype": 3,
+        "pos": [
+          0.9594091895442636,
+          0.6743408819504064
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 5,
+        "task_id": 3,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.3905674642506213,
+          0.014608216157403153
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 6,
+        "task_id": 3,
+        "order": 2,
+        "stype": 3,
+        "pos": [
+          0.3905674642506213,
+          0.014608216157403153
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 7,
+        "task_id": 4,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.7980179013328155,
+          0.8888738132446727
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 8,
+        "task_id": 4,
+        "order": 2,
+        "stype": 3,
+        "pos": [
+          0.7980179013328155,
+          0.8888738132446727
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 9,
+        "task_id": 5,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.3750178694015842,
+          0.7398905108155374
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 10,
+        "task_id": 5,
+        "order": 2,
+        "stype": 3,
+        "pos": [
+          0.3750178694015842,
+          0.7398905108155374
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 11,
+        "task_id": 6,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.7750791567438775,
+          0.9689751188221987
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 12,
+        "task_id": 6,
+        "order": 2,
+        "stype": 2,
+        "pos": [
+          0.7750791567438775,
+          0.9689751188221987
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 13,
+        "task_id": 6,
+        "order": 3,
+        "stype": 3,
+        "pos": [
+          0.7750791567438775,
+          0.9689751188221987
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 14,
+        "task_id": 7,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.5276143713596065,
+          0.7301851716899077
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 15,
+        "task_id": 7,
+        "order": 2,
+        "stype": 3,
+        "pos": [
+          0.5276143713596065,
+          0.7301851716899077
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 16,
+        "task_id": 8,
+        "order": 1,
+        "stype": 3,
+        "pos": [
+          0.7028090909701726,
+          0.2503604509293209
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 17,
+        "task_id": 9,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.47599961711226224,
+          0.634800471753926
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 18,
+        "task_id": 10,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.9628695540910119,
+          0.37682905619360796
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 19,
+        "task_id": 11,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.23825002725375377,
+          0.19576983525566283
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 20,
+        "task_id": 11,
+        "order": 2,
+        "stype": 2,
+        "pos": [
+          0.23825002725375377,
+          0.19576983525566283
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 21,
+        "task_id": 11,
+        "order": 3,
+        "stype": 3,
+        "pos": [
+          0.23825002725375377,
+          0.19576983525566283
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 22,
+        "task_id": 12,
+        "order": 1,
+        "stype": 3,
+        "pos": [
+          0.18572727713317472,
+          0.7745345183603956
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 23,
+        "task_id": 13,
+        "order": 1,
+        "stype": 3,
+        "pos": [
+          0.4482846680081921,
+          0.3687284031883824
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 24,
+        "task_id": 14,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.9960591196119108,
+          0.5020393224074984
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 25,
+        "task_id": 14,
+        "order": 2,
+        "stype": 3,
+        "pos": [
+          0.9960591196119108,
+          0.5020393224074984
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 26,
+        "task_id": 15,
+        "order": 1,
+        "stype": 3,
+        "pos": [
+          0.10997454057250067,
+          0.3661853855147257
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 27,
+        "task_id": 16,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.9834451010247106,
+          0.05230396424547701
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 28,
+        "task_id": 17,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.8718972738133891,
+          0.8857665169880782
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 29,
+        "task_id": 17,
+        "order": 2,
+        "stype": 2,
+        "pos": [
+          0.8718972738133891,
+          0.8857665169880782
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 30,
+        "task_id": 18,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.258200152913318,
+          0.5750372627367205
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 31,
+        "task_id": 18,
+        "order": 2,
+        "stype": 2,
+        "pos": [
+          0.258200152913318,
+          0.5750372627367205
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 32,
+        "task_id": 18,
+        "order": 3,
+        "stype": 3,
+        "pos": [
+          0.258200152913318,
+          0.5750372627367205
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 33,
+        "task_id": 19,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.7760749872991086,
+          0.8390492832323087
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 34,
+        "task_id": 20,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.4250003467003859,
+          0.2913235649676621
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 35,
+        "task_id": 20,
+        "order": 2,
+        "stype": 3,
+        "pos": [
+          0.4250003467003859,
+          0.2913235649676621
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 36,
+        "task_id": 21,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.8450101572503553,
+          0.7852161158725245
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 37,
+        "task_id": 22,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.46620161624707723,
+          0.876779626808872
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 38,
+        "task_id": 23,
+        "order": 1,
+        "stype": 3,
+        "pos": [
+          0.3755492582052885,
+          0.10601416381221163
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 39,
+        "task_id": 24,
+        "order": 1,
+        "stype": 3,
+        "pos": [
+          0.9505850301857531,
+          0.8801536357177195
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 40,
+        "task_id": 25,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.2921761816076144,
+          0.37025570231079075
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 41,
+        "task_id": 25,
+        "order": 2,
+        "stype": 3,
+        "pos": [
+          0.2921761816076144,
+          0.37025570231079075
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 42,
+        "task_id": 26,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.30078811623001755,
+          0.15320731296897394
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 43,
+        "task_id": 27,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.6103951189394429,
+          0.22065796868651422
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 44,
+        "task_id": 27,
+        "order": 2,
+        "stype": 2,
+        "pos": [
+          0.6103951189394429,
+          0.22065796868651422
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 45,
+        "task_id": 27,
+        "order": 3,
+        "stype": 3,
+        "pos": [
+          0.6103951189394429,
+          0.22065796868651422
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 46,
+        "task_id": 28,
+        "order": 1,
+        "stype": 1,
+        "pos": [
+          0.8326013520905429,
+          0.12612506276857938
+        ],
+        "demand": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 47,
+        "task_id": 28,
+        "order": 2,
+        "stype": 2,
+        "pos": [
+          0.8326013520905429,
+          0.12612506276857938
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 48,
+        "task_id": 29,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.1464223080187249,
+          0.654159488438005
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 49,
+        "task_id": 29,
+        "order": 2,
+        "stype": 3,
+        "pos": [
+          0.1464223080187249,
+          0.654159488438005
+        ],
+        "demand": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "exec_time": 0.0
+      },
+      {
+        "sid": 50,
+        "task_id": 30,
+        "order": 1,
+        "stype": 2,
+        "pos": [
+          0.9904702207287115,
+          0.42867702180148837
+        ],
+        "demand": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "exec_time": 0.0
+      }
+    ]
+  },
+  "baseline_makespan": 2.5623608846868087,
+  "clock_reference": "fixed independent constructive initial schedule, not any evaluated model",
+  "events": [
+    {
+      "event": "uav_join",
+      "fraction_of_M0": 0.29419910851768627,
+      "uid": 8,
+      "specification": {
+        "uid": 8,
+        "base": [
+          0.2783430106396987,
+          0.20331156240682047
+        ],
+        "speed": 1.0,
+        "capacity": [
+          1.0,
+          5.0,
+          1.0
+        ],
+        "max_range": 7.2,
+        "turn_radius": 0.016,
+        "rho_min_q": [
+          0.005,
+          0.0086,
+          0.0049
+        ],
+        "rho_max_q": [
+          0.0497,
+          0.0343,
+          0.0488
+        ],
+        "sigma_q": [
+          0.596,
+          0.3864,
+          0.4876
+        ],
+        "start_pos": null,
+        "start_heading": null,
+        "start_time": 0.0,
+        "home": null,
+        "home_heading": null
+      },
+      "time": 0.753844287975449
+    }
+  ],
+  "resource_certificate": {
+    "profile": "training_range",
+    "capacity_scale": 1.0,
+    "all_time_attack_demand": 20,
+    "all_time_subtasks": 50,
+    "original_resources": {
+      "1": {
+        "capacity": [
+          1.0,
+          5.0,
+          1.0
+        ],
+        "max_range": 7.2
+      },
+      "2": {
+        "capacity": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "max_range": 7.4
+      },
+      "3": {
+        "capacity": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "max_range": 6.8
+      },
+      "4": {
+        "capacity": [
+          1.0,
+          5.0,
+          1.0
+        ],
+        "max_range": 7.2
+      },
+      "5": {
+        "capacity": [
+          1.0,
+          0.0,
+          1.0
+        ],
+        "max_range": 7.4
+      },
+      "6": {
+        "capacity": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "max_range": 6.8
+      },
+      "7": {
+        "capacity": [
+          0.0,
+          10.0,
+          0.0
+        ],
+        "max_range": 6.8
+      },
+      "8": {
+        "capacity": [
+          1.0,
+          5.0,
+          1.0
+        ],
+        "max_range": 7.2
+      }
+    },
+    "prefixes": [
+      {
+        "prefix": 0,
+        "active_uids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "capability_coverage": [
+          true,
+          true,
+          true
+        ],
+        "total_attack_capacity": 40.0,
+        "all_time_attack_demand": 20,
+        "min_max_range": 6.8
+      },
+      {
+        "prefix": 1,
+        "active_uids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "capability_coverage": [
+          true,
+          true,
+          true
+        ],
+        "total_attack_capacity": 45.0,
+        "all_time_attack_demand": 20,
+        "min_max_range": 6.8
+      }
+    ],
+    "qualification_and_capacity_proof": true,
+    "finite_range_bound": false,
+    "range_feasibility_checked": false,
+    "range_policy": "Exact pre-expansion training range by original aircraft specification; no sufficiency guarantee."
+  },
+  "assumptions": {
+    "time_unit": "normalized environment time",
+    "range_mode": "bound_cum",
+    "latency": "planning latency measured separately; instantaneous replanning in physical timeline",
+    "resources": "no resupply or range reset of existing aircraft",
+    "preemption": "en-route/waiting diversion allowed; completed work immutable; generated service duration zero",
+    "event_script": "identical exogenous event times and specifications for every algorithm",
+    "certificate_access": "not exposed to evaluated algorithms or search initialization",
+    "range_feasibility": "Not checked, as requested; training ranges restored and bound_cum enforcement unchanged."
+  },
+  "provenance": {
+    "range_revision": {
+      "source_case": "E:\\workspace\\DRLCETAH\\PAIR_Dynamic\\benchmark40_20261114\\dataset_v1\\cases\\dyn_7u30t_09.json",
+      "source_case_sha256": "7818247ecb33b310bb100c03f06bc9dc2b7eabcd203f989ddd20c97bd2b32122",
+      "source_profile": "resource_rich",
+      "source_resource_certificate": {
+        "profile": "resource_rich",
+        "capacity_scale": 1.0,
+        "all_time_attack_demand": 20,
+        "all_time_subtasks": 50,
+        "leg_length_bound": 2.4640385834665626,
+        "leg_count_bound": 56,
+        "range_floor": 159.0,
+        "range_safety_factor": 1.15,
+        "original_resources": {
+          "1": {
+            "capacity": [
+              1.0,
+              5.0,
+              1.0
+            ],
+            "max_range": 7.2
+          },
+          "2": {
+            "capacity": [
+              1.0,
+              0.0,
+              1.0
+            ],
+            "max_range": 7.4
+          },
+          "3": {
+            "capacity": [
+              0.0,
+              10.0,
+              0.0
+            ],
+            "max_range": 6.8
+          },
+          "4": {
+            "capacity": [
+              1.0,
+              5.0,
+              1.0
+            ],
+            "max_range": 7.2
+          },
+          "5": {
+            "capacity": [
+              1.0,
+              0.0,
+              1.0
+            ],
+            "max_range": 7.4
+          },
+          "6": {
+            "capacity": [
+              0.0,
+              10.0,
+              0.0
+            ],
+            "max_range": 6.8
+          },
+          "7": {
+            "capacity": [
+              0.0,
+              10.0,
+              0.0
+            ],
+            "max_range": 6.8
+          },
+          "8": {
+            "capacity": [
+              1.0,
+              5.0,
+              1.0
+            ],
+            "max_range": 7.2
+          }
+        },
+        "prefixes": [
+          {
+            "prefix": 0,
+            "active_uids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "capability_coverage": [
+              true,
+              true,
+              true
+            ],
+            "total_attack_capacity": 40.0,
+            "all_time_attack_demand": 20,
+            "min_max_range": 159.0
+          },
+          {
+            "prefix": 1,
+            "active_uids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "capability_coverage": [
+              true,
+              true,
+              true
+            ],
+            "total_attack_capacity": 45.0,
+            "all_time_attack_demand": 20,
+            "min_max_range": 159.0
+          }
+        ],
+        "qualification_and_capacity_proof": true,
+        "finite_range_bound": true,
+        "assumptions": [
+          "Each subtask is executed at most once",
+          "At most one diversion per aircraft per event",
+          "At most one return per aircraft per stage",
+          "Zero service duration, stationary waiting does not use range",
+          "All trajectories use native Dubins shortest paths",
+          "No in-mission replenishment"
+        ]
+      },
+      "note": "Previous range bound and execution certificate apply only to dataset_v1, not this revision."
+    }
+  }
+}
