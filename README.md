@@ -1,141 +1,121 @@
-# Dataset documentation
+# GPRAN
 
-The original test/scenario files are copied without numerical conversion. `manifest.json` records their SHA256 values and byte sizes. `catalog.csv` lists each dataset or case and its role. `SHA256SUMS` additionally covers the generated documentation and protocol files.
+## Geometry-aware Pairwise Residual Attention Network for Cooperative Close-Enough Task Assignment of Heterogeneous UAVs
 
-All paths below are relative to the repository root unless stated otherwise.
+This repository accompanies our study of cooperative task assignment for heterogeneous fixed-wing UAVs. The problem jointly considers vehicle capabilities, consumable payloads, ordered task chains, service neighborhoods, curvature-constrained transfers, and mission completion including return to the depot.
 
-## Splits
+The repository is organized for a **staged release**:
 
-| Directory | Contents | Purpose |
-|---|---|---|
-| `data/static/trained_scales/` | Four original PKL files, 128 instances each | Test the four training scales |
-| `data/static/untrained_scales/` | Seven original PKL files, 128 instances each | Test scales not used for training |
-| `data/validation/PAIR_Ablation/` | 3U15T/5U20T development and validation files | Historical component/hyperparameter studies |
-| `data/validation/PAIR_Stable/` | Four validation files, one per training scale | Learning-rate studies and checkpoint selection |
-| `data/dynamic/cases/` | 40 event-driven scenario JSON files | Shared dynamic evaluation |
-| `data/mentougou/` | One static and one dynamic JSON case | Geographic simulation |
-| `data/scip/protocol.json` | Instance indices and candidate-grid definition | Identify the 40-case finite-candidate solver subset |
+| Component | Release plan |
+| --- | --- |
+| Test scenarios and development/validation sets (`data/`) | Initial dataset release |
+| Original experimental outputs (`result/`) | After the paper becomes publicly available |
+| Training, evaluation, solver, and visualization code (`code/`) | After the paper becomes publicly available |
 
-Static test filenames use seed 24613. The development/validation filenames use seeds 24611/24612. These are **dataset seeds**, not training or heuristic-search seeds.
+The initial public snapshot contains the datasets and their documentation. The `result/` and `code/` directories are planned additions; commands requiring these directories apply to the later release. Paper links and final bibliographic information will be added when available.
 
-The validation files retain their original source-directory labels because historical files may differ in serialization or generation details despite similar names. Use their SHA256 records and the relevant experiment configuration rather than treating similarly named files as interchangeable. Training instances are generated online; the validation sets are not the training stream.
+## Research overview
 
-## Read a static PKL dataset
+A target may require reconnaissance, delivery, confirmation, or an ordered subset of these operations. UAVs differ in sensing capabilities, payload capacity, flight range, turning radius, and service geometry. A task can be performed at an admissible position and heading in its service neighborhood rather than exactly at the target center.
 
-Run from the repository root using Python with NumPy available:
+GPRAN constructs a solution through the following decisions:
 
-```python
-from pathlib import Path
-import pickle
+1. Encode UAVs, subtasks, capability/resource relations, precedence relations, and geometric features.
+2. Score UAV–subtask pairs using a shared residual branch combining their embeddings, multiplicative interactions, and geometric descriptors.
+3. Use the same pairwise correction to obtain a consistent UAV marginal distribution and conditional subtask distribution.
+4. Decode the service position and heading; update the route, resources, and precedence-aware timing.
 
-path = Path("data/static/trained_scales/cetah_v3_t15_seed24613_n128.pkl")
-with path.open("rb") as stream:
-    instances = pickle.load(stream)
+The joint assignment distribution is reweighted as
 
-assert len(instances) == 128
-instance = instances[0]
-print(instance.keys())  # dict_keys(['uavs', 'subtasks'])
-print(len(instance["uavs"]))
-print(len({v["task_id"] for v in instance["subtasks"]}))
-```
+$$
+\pi(k,v\mid S)=\frac{\pi_0(k,v\mid S)\exp(\delta_{kv})}{\sum_{(k',v')\in\mathcal A(S)}\pi_0(k',v'\mid S)\exp(\delta_{k'v'})},
+$$
 
-PKL loading is intended for these trusted project datasets; it is not a general-purpose parser for arbitrary downloaded objects.
+where $S$ is the current state, $k$ is a UAV, $v$ is a subtask, $\mathcal A(S)$ is the admissible assignment set, $\pi_0$ is the base hierarchical policy, and $\delta_{kv}$ is the geometry-aware pairwise residual. Normalized task evidence feeds this correction back into UAV selection. The policy is trained with PPO in an Actor–Critic framework.
 
-### UAV record
+## Benchmark datasets
 
-| Field | Meaning |
-|---|---|
-| `uid` | UAV identifier |
-| `base` | Depot position `[x, y]` |
-| `speed` | Normalized reference cruise-speed parameter |
-| `capacity` | Capability/payload vector in task-type order |
-| `max_range` | Total flight-distance budget |
-| `turn_radius` | Minimum turning radius used by the Dubins evaluator |
-| `rho_min_q`, `rho_max_q` | Minimum/maximum service distance for each task type |
-| `sigma_q` | Service heading-deviation limit for each task type, in radians |
-| `start_pos`, `start_heading`, `start_time` | Optional initial position, heading, and availability time |
-| `home`, `home_heading` | Optional return location and heading |
+Here, **KU NT** denotes **K UAVs and N targets**, not N subtasks. Each static dataset below contains 128 instances generated with dataset seed 24613.
 
-An absent optional boundary value is stored as `null`/`None`; it is not numerically equivalent to a zero heading or position.
+| Evaluation group | Scales | Instances |
+| --- | --- | --- |
+| Training-scale evaluation | 3U15T, 5U20T, 6U25T, 7U30T | 4 × 128 |
+| Untrained-scale evaluation | 4U18T, 8U40T, 8U60T, 10U70T, 10U80T, 12U90T, 12U100T | 7 × 128 |
+| Event-driven dynamic assignment | 3U15T, 5U20T, 6U25T, 7U30T | 10 per scale; 40 total |
+| Geographic simulation | Mentougou static and dynamic cases | 2 cases |
 
-The three task types are reconnaissance (1), delivery (2), and confirmation (3). The payload-consumption mask is `[0, 1, 0]`: sensing qualification is retained, whereas delivery consumes the corresponding payload. A capability value of zero prevents the corresponding task type. Resource demand and flight-range constraints still apply.
+Development and validation datasets are provided separately. They must not be mixed with the held-out test sets when selecting checkpoints or hyperparameters.
 
-### Subtask record
+### Static instances
 
-| Field | Meaning |
-|---|---|
-| `sid` | Subtask identifier within the instance |
-| `task_id` | Target identifier; multiple subtasks can share a target |
-| `order` | Position in that target's ordered task chain |
-| `stype` | Task-type identifier: 1, 2, or 3 |
-| `pos` | Target position `[x, y]` |
-| `demand` | Required capability/payload vector |
-| `exec_time` | Service duration in normalized time units |
+The experiments use three task types: reconnaissance (1), delivery (2), and confirmation (3), with task chains of up to three subtasks. Reconnaissance and confirmation require a sensing capability that is retained after execution. Delivery consumes the corresponding payload. Feasibility also depends on task precedence, service geometry, and flight range.
 
-Precedence is defined by `order` **within the same `task_id`**. Sorting all subtasks globally by `sid` is not a substitute for these task-chain constraints.
+The objective is to minimize the maximum UAV completion time including return to the depot. Synthetic coordinates and times use the original normalized units. The implemented scheduling abstraction represents precedence waiting through timing slack without adding a separate waiting-flight distance.
 
-## Read a dynamic scenario
+### Dynamic scenarios
 
-```python
-import json
-from pathlib import Path
+Each of the 40 scenarios contains one to four events: new targets, UAV failures, and UAV reinforcements. The suite contains 29 target-arrival events, 26 failure events, and 39 reinforcement events. Event definitions and times are frozen and shared by all compared algorithms.
 
-case = json.loads(Path("data/dynamic/cases/dyn_5u20t_00.json").read_text(encoding="utf-8-sig"))
-initial_instance = case["initial_instance"]
-for event in case["events"]:
-    print(event["time"], event["event"])
-```
+The released version preserves the training flight-range settings for 39 generated cases and the frozen configuration of one historical demonstration case. The scenario definitions do not guarantee that every failure is recoverable or that every algorithm will find a complete solution.
 
-Each scenario contains `initial_instance`, a frozen `events` list, and metadata. Event types are:
+### Mentougou geographic simulation
 
-- `new_target`: introduces the saved `new_subtasks` at the event time.
-- `uav_failure`: removes the specified `uid` from further execution.
-- `uav_join`: adds the UAV described by `specification`.
+These cases simulate disaster-response tasks using real geographic locations in Mentougou, Beijing. Task requirements, UAVs, and events are experimental settings, **not records of an actual rescue operation**.
 
-Use the recorded `time` values. `baseline_makespan`, `fraction_of_M0`, and `clock_reference` document how the common event clock was fixed; they are scenario metadata, not comparative algorithm outputs. Do not rescale the event times separately for each tested algorithm.
+* Static: 5 UAVs, 20 targets, and 43 subtasks.
+* Dynamic: one additional three-subtask target, followed by the failure of UAV U2 and reinforcement by multi-role UAV U6; 46 subtasks in total.
 
-The suite has 10/12/12/6 scenarios containing 1/2/3/4 events, respectively. There are 29 target-arrival events, 26 UAV-failure events, and 39 UAV-reinforcement events. A target-arrival event can introduce more than one target. The historical 5U20T demonstration case keeps its frozen configuration; the other 39 cases retain training flight-range settings. No additional range or recovery guarantee is implied.
+The supplied normalization metadata converts normalized completion time to physical units:
 
-Original metadata may contain historical source paths. They provide provenance and are not required to load the released `initial_instance` or events.
+$$C_{\max}^{\mathrm{min}}=C_{\max}^{\mathrm{norm}}\,\frac{\texttt{time\_unit\_s}}{60}.$$
 
-## Mentougou cases
+Satellite imagery is not included in this release package. The geographic coordinates and normalization metadata are sufficient to define the numerical cases.
 
-`static_5u20t.json` defines the 5-UAV, 20-target, 43-subtask static case. The target mix is five reconnaissance-only chains, seven delivery–confirmation chains, and eight reconnaissance–delivery–confirmation chains.
+## Repository layout
 
-`dynamic_scenario.json` adds target D21 with three subtasks, followed by reconnaissance UAV U2 failing and multi-role UAV U6 joining as reinforcement. It uses the same initial 5U20T case and a shared, frozen event clock.
+    README.md
+    data/
+      README.md
+      catalog.csv
+      manifest.json
+      SHA256SUMS
+      static/
+        trained_scales/
+        untrained_scales/
+      validation/
+        PAIR_Ablation/
+        PAIR_Stable/
+      dynamic/
+        manifest.json
+        cases/
+      mentougou/
+        static_5u20t.json
+        dynamic_scenario.json
+      scip/
+        protocol.json
+    result/                          # later release
+    code/                            # later release
 
-Both files retain target/node metadata, normalized coordinates, the initial instance, assumptions, and normalization metadata. The case is a numerical simulation based on real geography; it does not describe an actual emergency response.
+See [the dataset documentation](data/README.md) for field definitions and loading examples. Original PKL and scenario JSON files are preserved byte for byte; the catalog and SHA256 records identify the exact files.
 
-For a normalized completion time `c_norm`:
+## Evaluation scope
 
-```python
-seconds = c_norm * case["normalization"]["time_unit_s"]
-minutes = seconds / 60.0
-```
+The study includes component ablation, hyperparameter and learning-rate analysis, training-scale comparisons, cross-scale transfer, untrained-scale evaluation, dynamic replanning, and geographic simulation.
 
-The physical length scale is `normalization.length_unit_m`. The original coordinate offset is `normalization.shift_enu_m`. Computer planning time is already measured in wall-clock seconds and must not be multiplied by the scenario time scale.
+Learning-based comparisons include AM, HGAT, HGNN, PointNet, and LEHD. Heuristic comparisons include AMTLBO, DASWOA, MGA, IPSO, TLBO, PSO, and WOA. The implementations are adapted to a shared task and service-geometry environment.
 
-Satellite image tiles are not part of this dataset release.
+The finite-candidate SCIP comparison uses the first ten test instances at each training scale and 16 service-pose candidates per compatible UAV–subtask pair. The reported cold-start experiments use cumulative 1800 s and 3600 s solver budgets without an external initial solution. This comparison concerns the declared finite candidate model and is not a certificate of global optimality for the continuous service-geometry problem.
 
-## Finite-candidate SCIP protocol
+Completion counts, commonly completed subsets, online planning time, and Holm-adjusted paired Wilcoxon signed-rank tests are reported alongside makespan. A mean over a successful subset must not be ranked directly against a full-test-set mean from another method.
 
-`scip/protocol.json` identifies test IDs 0–9 at each of the four training scales. It defines 16 candidate poses per compatible pair using alpha bins `[0, 9, 18, 27]`, radius bins `[0, 7]`, and heading-deviation bins `[3, 4]` from the original 36×8×8 grid.
+## Reproduction plan
 
-The protocol contains no saved solution, solver incumbent, or GPRAN objective value. Full solver inputs with experimental provenance and solver outputs belong to the later `result/` release.
+The later code release will include the GPRAN model and PPO training code, baseline adapters, deterministic geometry/environment evaluation, the dynamic event interface, SCIP sources, and plotting utilities. Historical source directories named `PAIR_Stable` and `PAIR_Ablation` contain the GPRAN implementation and its ablations.
 
-## Check original-file integrity
+Pretrained checkpoint weights are not included in the present local preparation. Evaluating a policy requires its checkpoint and the corresponding `args.json`; saved numerical results can be inspected independently of model weights.
 
-```python
-import hashlib
-import json
-from pathlib import Path
+## Paper and citation
 
-root = Path(".")  # repository root
-manifest = json.loads((root / "data/manifest.json").read_text(encoding="utf-8"))
-for entry in manifest["files"]:
-    path = root / entry["path"]
-    content = path.read_bytes()
-    assert len(content) == entry["bytes"]
-    assert hashlib.sha256(content).hexdigest() == entry["sha256"], path
-print("Original dataset/scenario files verified.")
-```
+**Title:** Geometry-aware Pairwise Residual Attention Network for Cooperative Close-Enough Task Assignment of Heterogeneous UAVs.
+
+The paper link, authors, publication details, citation entry, and release license will be supplied before the corresponding public release. No acceptance or publication status is implied by this repository.
