@@ -1,6 +1,4 @@
 # GPRAN
-Geometry-aware Pairwise Residual Attention Network for cooperative close-enough task assignment of heterogeneous UAVs.
-# GPRAN
 
 ## Geometry-aware Pairwise Residual Attention Network for Cooperative Close-Enough Task Assignment of Heterogeneous UAVs
 
